@@ -1,0 +1,16 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.*
+
+# Production build
+dist
+dist-ssr
+
+# Local env & editor files
+.env
+.env.local
+.env.*.local
+*.local
+.DS_Store
+.vercel
