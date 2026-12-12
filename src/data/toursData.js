@@ -418,4 +418,94 @@ export const GALLERY_ITEMS = [
       'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80',
     tall: false,
   },
+  {
+    id: 13,
+    title: 'Emerald Lake & Pine Woods',
+    location: 'Yercaud Hills, Tamil Nadu',
+    category: 'Local',
+    image:
+      'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80',
+    tall: true,
+  },
+  {
+    id: 14,
+    title: 'Misty Waterfall Valley Trail',
+    location: 'Kodaikanal, Tamil Nadu',
+    category: 'Local',
+    image:
+      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80',
+    tall: false,
+  },
+  {
+    id: 15,
+    title: 'Snow-Capped Himalayan Peaks',
+    location: 'Solang Valley, Manali',
+    category: 'Domestic',
+    image:
+      'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=80',
+    tall: true,
+  },
+  {
+    id: 16,
+    title: 'Palm-Lined Golden Beaches',
+    location: 'North Goa, India',
+    category: 'Domestic',
+    image:
+      'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=80',
+    tall: false,
+  },
+  {
+    id: 17,
+    title: 'Munnar Sunrise Over Tea Hills',
+    location: 'Munnar, Kerala',
+    category: 'Domestic',
+    image:
+      'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=80',
+    tall: false,
+  },
+  {
+    id: 18,
+    title: 'Petronas Twin Towers Night Glow',
+    location: 'Kuala Lumpur, Malaysia',
+    category: 'International',
+    image:
+      'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80',
+    tall: true,
+  },
+  {
+    id: 19,
+    title: 'Sacred Temple & Ocean Cliffs',
+    location: 'Uluwatu, Bali',
+    category: 'International',
+    image:
+      'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=80',
+    tall: false,
+  },
+  {
+    id: 20,
+    title: 'Arabian Desert Sunset Safari',
+    location: 'Dubai Desert Conservation, UAE',
+    category: 'International',
+    image:
+      'https://images.unsplash.com/photo-1451337516015-6b6e9a44a8a3?auto=format&fit=crop&w=1000&q=80',
+    tall: false,
+  },
+  {
+    id: 21,
+    title: 'Joyful Group Boating Adventure',
+    location: 'Alleppey Family Tour',
+    category: 'Group Memories',
+    image:
+      'https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1000&q=80',
+    tall: true,
+  },
+  {
+    id: 22,
+    title: 'Friends Road Trip Along Scenic Roads',
+    location: 'Nilgiris Custom Tour',
+    category: 'Group Memories',
+    image:
+      'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80',
+    tall: false,
+  },
 ];

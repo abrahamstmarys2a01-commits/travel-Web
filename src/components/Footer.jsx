@@ -8,15 +8,14 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#E5B85B]/25 bg-[#061329] text-white/85">
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}
-          <div className="space-y-4">
+          <div className="space-y-2.5">
             <BrandLogo />
-            <p className="text-sm leading-relaxed text-white/70">
-              {COMPANY_CONFIG.subTagline} Crafting thoughtful Local, Domestic &amp; International
-              tours along with Passport &amp; Visa assistance, Cabs, and Train bookings since{' '}
-              {COMPANY_CONFIG.establishedYear}.
+            <p className="text-xs leading-relaxed text-white/70">
+              {COMPANY_CONFIG.subTagline} Local, Domestic &amp; International tours, Passport &amp;
+              Visa assistance, Cabs, and Train bookings since {COMPANY_CONFIG.establishedYear}.
             </p>
             <a
               href={buildWhatsAppUrl(
@@ -24,17 +23,17 @@ export default function Footer() {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-[#E5B85B]/40 bg-[#091B3A] px-4 py-2 text-xs font-semibold text-[#F4CC75] transition hover:border-[#F4CC75] hover:bg-[#E5B85B] hover:text-[#091B3A]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E5B85B]/40 bg-[#091B3A] px-3.5 py-1.5 text-xs font-semibold text-[#F4CC75] transition hover:border-[#F4CC75] hover:bg-[#E5B85B] hover:text-[#091B3A]"
             >
-              <MessageCircle className="h-4 w-4" />
+              <MessageCircle className="h-3.5 w-3.5" />
               <span>WhatsApp Travel Desk</span>
             </a>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#F4CC75]">Quick Links</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <h3 className="font-display text-base font-semibold text-[#F4CC75]">Quick Links</h3>
+            <ul className="mt-2.5 space-y-1.5 text-xs sm:text-sm">
               {[
                 { label: 'Home', to: '/' },
                 { label: 'About Us', to: '/about' },
@@ -56,8 +55,8 @@ export default function Footer() {
 
           {/* Tour Categories */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#F4CC75]">Tour Categories</h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <h3 className="font-display text-base font-semibold text-[#F4CC75]">Tour Categories</h3>
+            <ul className="mt-2.5 space-y-1.5 text-xs sm:text-sm">
               {[
                 { label: 'Local Tours (Ooty, Kodaikanal)', category: 'Local Tour', dest: 'Ooty' },
                 {
@@ -90,19 +89,19 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="font-display text-lg font-semibold text-[#F4CC75]">Reach Us</h3>
-            <ul className="mt-4 space-y-3 text-sm text-white/75">
-              <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E5B85B]" />
-                <span className="leading-relaxed">
+            <h3 className="font-display text-base font-semibold text-[#F4CC75]">Reach Us</h3>
+            <ul className="mt-2.5 space-y-2 text-xs text-white/75">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E5B85B]" />
+                <span className="leading-snug">
                   {COMPANY_CONFIG.officeAddress.line1}
                   <br />
                   {COMPANY_CONFIG.officeAddress.line2}
                 </span>
               </li>
-              <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#E5B85B]" />
-                <div className="flex flex-col gap-1">
+              <li className="flex items-start gap-2.5">
+                <Phone className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E5B85B]" />
+                <div className="flex flex-wrap gap-x-2.5 gap-y-0.5">
                   {COMPANY_CONFIG.phones.map((phone) => (
                     <a
                       key={phone.href}
@@ -114,8 +113,8 @@ export default function Footer() {
                   ))}
                 </div>
               </li>
-              <li className="flex items-center gap-3">
-                <Mail className="h-4 w-4 shrink-0 text-[#E5B85B]" />
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-3.5 w-3.5 shrink-0 text-[#E5B85B]" />
                 <a
                   href={`mailto:${COMPANY_CONFIG.email}`}
                   className="break-all transition hover:text-[#F4CC75]"
@@ -123,9 +122,9 @@ export default function Footer() {
                   {COMPANY_CONFIG.email}
                 </a>
               </li>
-              <li className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#E5B85B]" />
-                <span className="text-xs leading-relaxed text-white/65">
+              <li className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E5B85B]" />
+                <span className="leading-snug text-white/65">
                   {COMPANY_CONFIG.workingHours}
                 </span>
               </li>
@@ -133,7 +132,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-xs text-white/55 sm:flex-row">
+        <div className="mt-6 flex flex-col items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs text-white/55 sm:flex-row">
           <p>
             &copy; {currentYear} {COMPANY_CONFIG.fullName}. All rights reserved.
           </p>

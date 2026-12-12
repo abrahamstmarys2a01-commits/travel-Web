@@ -13,7 +13,7 @@ export const COMPANY_CONFIG = {
   phoneHref: 'tel:+919443104545',
   whatsappNumber: '919443104545', // Digits only with country code for https://wa.me/
   whatsappDisplay: '+91 94431 04545 / +91 75984 02424',
-  email: 'info@ssholidays.com',
+  email: 'sstravels3636@gmail.com',
   officeAddress: {
     line1: 'No. 3, Noor Ali Complex, Madurai Main Rd,',
     line2: 'Bharathi Nagar, Crawford Colony, Tiruchirappalli - 620012',
