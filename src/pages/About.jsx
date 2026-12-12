@@ -64,7 +64,7 @@ export default function About() {
   return (
     <PageTransition>
       <PageHeader
-        eyebrow="About SkyVoyage Tours"
+        eyebrow="About SS Holidays"
         title="Crafting Memorable Journeys With Care"
         subtitle="More than a travel agency—we are your trusted planning partner dedicated to safe, comfortable, and unforgettable travel experiences."
         backgroundImage="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=80"
@@ -98,8 +98,8 @@ export default function About() {
             <p className="text-base leading-relaxed text-[#3E4B63]">
               Whether it is a weekend getaway to Ooty, a multi-generation family vacation in
               Kerala or Kashmir, or an international holiday in Dubai, Singapore, or the Maldives,
-              we treat every itinerary as our personal responsibility—vetting hotels, drivers,
-              and local guides with care.
+              we treat every itinerary as our personal responsibility—plus we assist with Passport
+              &amp; Visa processing, Cab rentals, and Train ticket bookings under one roof.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
@@ -128,7 +128,7 @@ export default function About() {
             <div className="overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
               <img
                 src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1200&q=85"
-                alt="SkyVoyage travellers enjoying scenic mountain landscapes"
+                alt="SS Holidays travellers enjoying scenic mountain landscapes"
                 className="h-[420px] w-full object-cover"
               />
             </div>
@@ -258,7 +258,7 @@ export default function About() {
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            title="Why Choose SkyVoyage Tours"
+            title="Why Choose SS Holidays"
             subtitle="Thoughtful service standards that turn trips into cherished memories"
           />
 

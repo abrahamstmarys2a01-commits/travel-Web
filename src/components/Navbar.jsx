@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, Send, X } from 'lucide-react';
 import { COMPANY_CONFIG } from '../config/company';
+import ssHolidaysLogo from '../assets/ss-holidays-logo.png';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -13,40 +14,18 @@ const NAV_LINKS = [
 
 export function BrandLogo({ compact = false }) {
   return (
-    <Link to="/" className="group inline-flex items-center gap-2.5 focus:outline-none">
-      <div className="relative flex h-10 w-10 items-center justify-center">
-        <svg
-          viewBox="0 0 48 48"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-10 w-10 transition-transform duration-300 group-hover:scale-105"
-          aria-hidden="true"
-        >
-          <path
-            d="M8 31C12.5 36.5 22 39 33 34.5C38.5 32.2 42 28 43 24"
-            stroke="#E5B85B"
-            strokeWidth="2.4"
-            strokeLinecap="round"
-          />
-          <path
-            d="M11 24C14 15.5 23 11 32 13.5"
-            stroke="#F4CC75"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            strokeDasharray="3 3"
-          />
-          <path
-            d="M36.5 11.5L23.5 18.2L17.5 15.6L14.5 17.2L19.8 21.8L15.8 27L12 26.2L10.2 28L15.4 30.8L18.2 35.8L20 34L19.2 30.2L24.4 26.2L29 31.5L30.6 28.5L28 22.5L36.5 11.5Z"
-            fill="#F4CC75"
-          />
-        </svg>
-      </div>
+    <Link to="/" className="group inline-flex items-center gap-3 focus:outline-none">
+      <img
+        src={ssHolidaysLogo}
+        alt="SS Holidays — Exploring the World"
+        className="h-12 w-12 shrink-0 rounded-full object-contain drop-shadow-[0_2px_8px_rgba(0,0,0,0.35)] transition-transform duration-300 group-hover:scale-105 sm:h-13 sm:w-13"
+      />
       <div className="flex flex-col leading-none">
         <span className="font-display text-xl font-bold tracking-wide text-white sm:text-2xl">
           {COMPANY_CONFIG.brandName}
         </span>
         {!compact && (
-          <span className="mt-0.5 text-center text-[11px] font-medium tracking-[0.22em] text-[#E5B85B] uppercase">
+          <span className="mt-1 text-[10px] font-semibold tracking-[0.18em] text-[#F4CC75] uppercase">
             {COMPANY_CONFIG.brandSubname}
           </span>
         )}

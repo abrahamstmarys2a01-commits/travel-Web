@@ -1,23 +1,27 @@
 export const COMPANY_CONFIG = {
-  brandName: 'SkyVoyage',
-  brandSubname: 'Tours',
-  fullName: 'SkyVoyage Tours',
+  brandName: 'SS Holidays',
+  brandSubname: 'Exploring the World',
+  fullName: 'SS Holidays',
   tagline: 'Your Journey, Our Responsibility.',
   subTagline: 'Discover the world with comfortable, safe and memorable travel experiences.',
   establishedYear: 2014,
-  phoneDisplay: '+91 98765 43210',
-  phoneHref: 'tel:+919876543210',
-  whatsappNumber: '919876543210', // Digits only with country code for https://wa.me/
-  whatsappDisplay: '+91 98765 43210',
-  email: 'enquiries@skyvoyagetours.com',
+  phones: [
+    { display: '+91 94431 04545', href: 'tel:+919443104545' },
+    { display: '+91 75984 02424', href: 'tel:+917598402424' },
+  ],
+  phoneDisplay: '+91 94431 04545',
+  phoneHref: 'tel:+919443104545',
+  whatsappNumber: '919443104545', // Digits only with country code for https://wa.me/
+  whatsappDisplay: '+91 94431 04545 / +91 75984 02424',
+  email: 'info@ssholidays.com',
   officeAddress: {
-    line1: 'No. 42, 2nd Floor, Thillai Nagar Main Road',
-    line2: 'Tiruchirappalli, Tamil Nadu 620018, India',
-    full: 'No. 42, 2nd Floor, Thillai Nagar Main Road, Tiruchirappalli, Tamil Nadu 620018, India',
+    line1: 'No. 3, Noor Ali Complex, Madurai Main Rd,',
+    line2: 'Bharathi Nagar, Crawford Colony, Tiruchirappalli - 620012',
+    full: 'No. 3, Noor Ali Complex, Madurai Main Rd, Bharathi Nagar, Crawford Colony, Tiruchirappalli - 620012, Tamil Nadu',
   },
   workingHours: 'Mon – Sat: 9:30 AM – 8:00 PM | Sun: 10:30 AM – 4:00 PM',
   mapEmbedUrl:
-    'https://www.google.com/maps?q=Thillai+Nagar,+Tiruchirappalli,+Tamil+Nadu&output=embed',
+    'https://www.google.com/maps?q=Noor+Ali+Complex,+Madurai+Main+Rd,+Crawford+Colony,+Tiruchirappalli,+620012&output=embed',
   socialLinks: {
     instagram: 'https://instagram.com',
     facebook: 'https://facebook.com',

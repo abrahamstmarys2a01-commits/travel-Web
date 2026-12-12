@@ -6,12 +6,15 @@ import {
   BedDouble,
   Bus,
   Camera,
+  CarFront,
+  FileCheck2,
   Headphones,
   MapPin,
   Quote,
   ShieldCheck,
   Sparkles,
   Star,
+  TrainFront,
   Utensils,
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
@@ -21,6 +24,7 @@ import ContactCTABanner from '../components/ContactCTABanner';
 import servicesTravelersImg from '../assets/services-travelers.jpg';
 import { COMPANY_CONFIG } from '../config/company';
 import {
+  BOOKING_FACILITIES,
   HERO_SLIDES,
   POPULAR_DESTINATIONS,
   TESTIMONIALS,
@@ -34,6 +38,12 @@ const SERVICE_ICONS = {
   BedDouble,
   Utensils,
   Camera,
+};
+
+const FACILITY_ICONS = {
+  FileCheck2,
+  CarFront,
+  TrainFront,
 };
 
 const WHY_ICONS = {
@@ -147,6 +157,31 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
               </div>
             </motion.div>
           </div>
+
+          {/* Passport & Visa, Cabs, and Train Booking Facilities Strip */}
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {BOOKING_FACILITIES.map((fac) => {
+              const Icon = FACILITY_ICONS[fac.icon] || FileCheck2;
+              return (
+                <Link
+                  key={fac.id}
+                  to={`/contact?category=${encodeURIComponent(fac.category)}&destination=${encodeURIComponent(fac.defaultOption)}`}
+                  className="group flex items-start gap-4 rounded-2xl border border-[#E5B85B]/35 bg-white/95 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C8993B] hover:shadow-lg"
+                >
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#091B3A] text-[#F4CC75] transition group-hover:bg-[#E5B85B] group-hover:text-[#091B3A]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1">
+                    <h3 className="font-display text-lg font-bold text-[#091B3A]">{fac.title}</h3>
+                    <p className="mt-0.5 text-xs font-semibold text-[#C8993B]">{fac.subtitle}</p>
+                    <p className="mt-1.5 text-xs leading-relaxed text-[#4B5870]">
+                      {fac.description}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -157,7 +192,7 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
             <div className="overflow-hidden rounded-3xl border border-[#E5B85B]/35 shadow-xl">
               <img
                 src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85"
-                alt="Scenic mountain lake destination curated by SkyVoyage Tours"
+                alt="Scenic mountain lake destination curated by SS Holidays"
                 loading="lazy"
                 className="h-80 w-full object-cover sm:h-96"
               />
@@ -324,7 +359,7 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             title="Customer Testimonials"
-            subtitle="Stories from travellers who explored the world with SkyVoyage Tours"
+            subtitle="Stories from travellers who explored the world with SS Holidays"
           />
 
           <div className="mt-12 grid gap-7 md:grid-cols-3">

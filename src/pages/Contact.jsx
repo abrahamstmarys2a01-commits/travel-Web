@@ -22,6 +22,9 @@ const TOUR_CATEGORY_OPTIONS = [
   'Domestic Tour',
   'International Tour',
   'Customized Tour',
+  'Passport & Visa',
+  'Cab & Car Rental',
+  'Train Ticket Booking',
 ];
 
 const BUDGET_OPTIONS = [
@@ -186,24 +189,29 @@ export default function Contact() {
               </p>
 
               <div className="mt-7 space-y-5 text-sm">
-                <a
-                  href={COMPANY_CONFIG.phoneHref}
-                  className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:border-[#E5B85B]/50 hover:bg-white/10"
-                >
+                <div className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-4">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E5B85B] text-[#091B3A]">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <p className="text-xs font-medium text-[#F4CC75] uppercase">Phone Number</p>
-                    <p className="mt-0.5 text-base font-semibold text-white">
-                      {COMPANY_CONFIG.phoneDisplay}
-                    </p>
+                    <p className="text-xs font-medium text-[#F4CC75] uppercase">Phone Numbers</p>
+                    <div className="mt-1 flex flex-col gap-1">
+                      {COMPANY_CONFIG.phones.map((phone) => (
+                        <a
+                          key={phone.href}
+                          href={phone.href}
+                          className="text-base font-semibold text-white transition hover:text-[#F4CC75]"
+                        >
+                          {phone.display}
+                        </a>
+                      ))}
+                    </div>
                   </div>
-                </a>
+                </div>
 
                 <a
                   href={buildWhatsAppUrl(
-                    'Hello SkyVoyage Tours! I would like to discuss a travel enquiry.'
+                    'Hello SS Holidays! I would like to discuss a travel enquiry.'
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -265,7 +273,7 @@ export default function Contact() {
                 </h3>
               </div>
               <iframe
-                title="SkyVoyage Tours Office Location"
+                title="SS Holidays Office Location"
                 src={COMPANY_CONFIG.mapEmbedUrl}
                 className="h-64 w-full border-0"
                 loading="lazy"
@@ -376,7 +384,7 @@ export default function Contact() {
                       name="mobileNumber"
                       type="tel"
                       required
-                      placeholder="e.g. +91 98765 43210"
+                      placeholder="e.g. +91 94431 04545"
                       value={formData.mobileNumber}
                       onChange={handleChange('mobileNumber')}
                       className={`mt-1.5 w-full rounded-xl border bg-[#FAF6EE]/60 px-4 py-3 text-sm text-[#091B3A] transition focus:bg-white focus:outline-none ${

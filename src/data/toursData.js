@@ -201,7 +201,62 @@ export const CATEGORY_DESTINATIONS = {
     'Spiritual & Heritage Trail',
     'Custom Multi-Destination Plan',
   ],
+  'Passport & Visa': [
+    'New Passport Application',
+    'Passport Renewal',
+    'Tourist / Visit Visa',
+    'Dubai / UAE Visa',
+    'Singapore / Malaysia / Thailand Visa',
+  ],
+  'Cab & Car Rental': [
+    'Airport Pickup & Drop',
+    'Local City Sightseeing Cab',
+    'Outstation Sedan / SUV',
+    'Tempo Traveller / Coach',
+  ],
+  'Train Ticket Booking': [
+    'Domestic Express / Sleeper / AC',
+    'Family & Group Rail Booking',
+    'Tatkal & Emergency Assistance',
+    'Station Transfer + Train Package',
+  ],
 };
+
+export const BOOKING_FACILITIES = [
+  {
+    id: 'passport-visa',
+    category: 'Passport & Visa',
+    defaultOption: 'Tourist / Visit Visa',
+    title: 'Passport & Visa Assistance',
+    subtitle: 'Hassle-free documentation & approvals',
+    description:
+      'Complete support for fresh passport applications, renewals, appointment scheduling, and tourist/visit visa processing for Dubai, Singapore, Malaysia, Thailand, and worldwide travel.',
+    highlights: ['New & Renewal Passport Guidance', 'Global Tourist Visa Processing', 'Document Verification Support'],
+    icon: 'FileCheck2',
+  },
+  {
+    id: 'cabs',
+    category: 'Cab & Car Rental',
+    defaultOption: 'Outstation Sedan / SUV',
+    title: 'Cab & Car Rentals',
+    subtitle: 'Reliable local, airport & outstation rides',
+    description:
+      'Clean, comfortable AC sedans, Innova Crystas, SUVs, and Tempo Travellers with experienced drivers for airport transfers, temple circuits, corporate travel, and outstation holidays.',
+    highlights: ['24/7 Airport Pickup & Drop', 'Local & Outstation Packages', 'Sedan, SUV & Tempo Travellers'],
+    icon: 'CarFront',
+  },
+  {
+    id: 'trains',
+    category: 'Train Ticket Booking',
+    defaultOption: 'Domestic Express / Sleeper / AC',
+    title: 'Train Ticket Bookings',
+    subtitle: 'Seamless domestic railway reservations',
+    description:
+      'Convenient rail ticketing assistance for Sleeper, 3AC, 2AC, 1AC, Vande Bharat, and group train journeys across India, coordinated smoothly with your tour itinerary.',
+    highlights: ['Individual & Group Rail Tickets', 'Tatkal & Route Guidance', 'Station Pickup Coordination'],
+    icon: 'TrainFront',
+  },
+];
 
 export const WHY_CHOOSE_US = [
   {
@@ -242,7 +297,7 @@ export const TESTIMONIALS = [
     name: 'Dr. Anandhi Rajesh',
     trip: 'Kerala Family Holiday (12 Travellers)',
     quote:
-      'Travelling with elderly parents and kids can be challenging, but SkyVoyage arranged an amazing AC tempo traveller, peaceful Munnar stays, and an unforgettable Alleppey houseboat.',
+      'Travelling with elderly parents and kids can be challenging, but SS Holidays arranged an amazing AC tempo traveller, peaceful Munnar stays, and an unforgettable Alleppey houseboat.',
     rating: 5,
   },
   {

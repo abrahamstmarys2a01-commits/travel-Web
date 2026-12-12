@@ -14,12 +14,13 @@ export default function Footer() {
           <div className="space-y-4">
             <BrandLogo />
             <p className="text-sm leading-relaxed text-white/70">
-              {COMPANY_CONFIG.subTagline} Crafting thoughtful Local, Domestic, and International
-              journeys since {COMPANY_CONFIG.establishedYear}.
+              {COMPANY_CONFIG.subTagline} Crafting thoughtful Local, Domestic &amp; International
+              tours along with Passport &amp; Visa assistance, Cabs, and Train bookings since{' '}
+              {COMPANY_CONFIG.establishedYear}.
             </p>
             <a
               href={buildWhatsAppUrl(
-                'Hello SkyVoyage Tours! I would like to enquire about upcoming tour packages.'
+                'Hello SS Holidays! I would like to enquire about upcoming tour packages and travel services.'
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -44,9 +45,8 @@ export default function Footer() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="inline-flex items-center gap-2 text-white/75 transition hover:translate-x-1 hover:text-[#F4CC75]"
+                    className="inline-flex items-center text-white/75 transition hover:translate-x-1 hover:text-[#F4CC75]"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#E5B85B]" />
                     {link.label}
                   </Link>
                 </li>
@@ -79,9 +79,8 @@ export default function Footer() {
                 <li key={item.category}>
                   <Link
                     to={`/contact?category=${encodeURIComponent(item.category)}&destination=${encodeURIComponent(item.dest)}`}
-                    className="inline-flex items-center gap-2 text-white/75 transition hover:translate-x-1 hover:text-[#F4CC75]"
+                    className="inline-flex items-center text-white/75 transition hover:translate-x-1 hover:text-[#F4CC75]"
                   >
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#E5B85B]" />
                     {item.label}
                   </Link>
                 </li>
@@ -95,16 +94,25 @@ export default function Footer() {
             <ul className="mt-4 space-y-3 text-sm text-white/75">
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E5B85B]" />
-                <span>
-                  {COMPANY_CONFIG.officeAddress.line1},<br />
+                <span className="leading-relaxed">
+                  {COMPANY_CONFIG.officeAddress.line1}
+                  <br />
                   {COMPANY_CONFIG.officeAddress.line2}
                 </span>
               </li>
-              <li className="flex items-center gap-3">
-                <Phone className="h-4 w-4 shrink-0 text-[#E5B85B]" />
-                <a href={COMPANY_CONFIG.phoneHref} className="transition hover:text-[#F4CC75]">
-                  {COMPANY_CONFIG.phoneDisplay}
-                </a>
+              <li className="flex items-start gap-3">
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#E5B85B]" />
+                <div className="flex flex-col gap-1">
+                  {COMPANY_CONFIG.phones.map((phone) => (
+                    <a
+                      key={phone.href}
+                      href={phone.href}
+                      className="transition hover:text-[#F4CC75]"
+                    >
+                      {phone.display}
+                    </a>
+                  ))}
+                </div>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-4 w-4 shrink-0 text-[#E5B85B]" />

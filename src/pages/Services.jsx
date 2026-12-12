@@ -1,12 +1,18 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, Clock, MapPin, Sparkles } from 'lucide-react';
+import { ArrowRight, CarFront, Check, Clock, FileCheck2, MapPin, Sparkles, TrainFront } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import PageHeader from '../components/PageHeader';
 import SectionHeading from '../components/SectionHeading';
 import ContactCTABanner from '../components/ContactCTABanner';
-import { TOUR_CATEGORIES, TRAVEL_SERVICES } from '../data/toursData';
+import { BOOKING_FACILITIES, TOUR_CATEGORIES, TRAVEL_SERVICES } from '../data/toursData';
+
+const FACILITY_ICONS = {
+  FileCheck2,
+  CarFront,
+  TrainFront,
+};
 
 const FILTER_TABS = ['All', 'Local Tour', 'Domestic Tour', 'International Tour', 'Customized Tour'];
 
@@ -202,11 +208,64 @@ export default function Services() {
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            title="Every Tour Includes"
-            subtitle="End-to-end arrangements handled responsibly by our experienced team"
+            title="Passport, Visa, Cabs & Train Bookings"
+            subtitle="Complete travel desk support beyond tour packages"
           />
 
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-12 grid gap-7 md:grid-cols-3">
+            {BOOKING_FACILITIES.map((fac) => {
+              const Icon = FACILITY_ICONS[fac.icon] || FileCheck2;
+              return (
+                <div
+                  key={fac.id}
+                  className="flex flex-col justify-between rounded-3xl border border-[#E5B85B]/30 bg-[#FAF6EE] p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg"
+                >
+                  <div>
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#091B3A] text-[#F4CC75]">
+                      <Icon className="h-6 w-6" />
+                    </div>
+                    <h3 className="font-display mt-5 text-2xl font-bold text-[#091B3A]">
+                      {fac.title}
+                    </h3>
+                    <p className="mt-1 text-xs font-semibold text-[#C8993B]">{fac.subtitle}</p>
+                    <p className="mt-3 text-sm leading-relaxed text-[#4B5870]">{fac.description}</p>
+                    <ul className="mt-4 space-y-2 border-t border-[#E5B85B]/20 pt-4 text-xs text-[#4B5870]">
+                      {fac.highlights.map((item) => (
+                        <li key={item} className="flex items-center gap-2">
+                          <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#C8993B]" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleEnquireNow({
+                        id: fac.id,
+                        category: fac.category,
+                        destinations: [fac.defaultOption],
+                      })
+                    }
+                    className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-[#091B3A] px-5 py-3 text-sm font-semibold text-[#F4CC75] transition hover:bg-[#133163]"
+                  >
+                    <span>Enquire for {fac.title.split(' ')[0]}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-16">
+            <SectionHeading
+              title="Every Tour Includes"
+              subtitle="End-to-end arrangements handled responsibly by our experienced team"
+            />
+          </div>
+
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {TRAVEL_SERVICES.map((srv) => (
               <div
                 key={srv.id}

@@ -2,7 +2,7 @@ import { buildWhatsAppUrl } from '../config/company';
 
 export default function FloatingWhatsApp() {
   const href = buildWhatsAppUrl(
-    'Hello SkyVoyage Tours! I would like to enquire about planning a trip.'
+    'Hello SS Holidays! I would like to enquire about planning a trip.'
   );
 
   return (
@@ -10,7 +10,7 @@ export default function FloatingWhatsApp() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Chat with SkyVoyage Tours on WhatsApp"
+      aria-label="Chat with SS Holidays on WhatsApp"
       className="group fixed right-5 bottom-5 z-50 flex items-center gap-3 focus:outline-none"
     >
       <span className="hidden rounded-full bg-[#091B3A] px-3.5 py-1.5 text-xs font-medium text-[#F4CC75] opacity-0 shadow-lg transition-all duration-300 group-hover:opacity-100 sm:inline-block">
