@@ -1,4 +1,18 @@
 import heroParadiseImg from '../assets/hero-paradise.jpg';
+import galleryCruiseGroup from '../assets/gallery/cruise-group.jpg';
+import galleryCruiseDuo from '../assets/gallery/cruise-duo.jpg';
+import galleryCruiseFounder from '../assets/gallery/cruise-founder.jpg';
+import galleryCruiseOceanTrio from '../assets/gallery/cruise-ocean-trio.jpg';
+import galleryOfficeDesk from '../assets/gallery/office-desk.jpg';
+import galleryHillStationGroup from '../assets/gallery/hill-station-group.jpg';
+import galleryTourBusGroup from '../assets/gallery/tour-bus-group.jpg';
+import galleryKeralaBoatRide from '../assets/gallery/kerala-boat-ride.jpg';
+import galleryCoachInteriorGroup from '../assets/gallery/coach-interior-group.jpg';
+import gallerySanctuaryThailand from '../assets/gallery/sanctuary-thailand.jpg';
+import galleryMerdekaMalaysia from '../assets/gallery/merdeka-malaysia.jpg';
+import galleryPetronasFamily from '../assets/gallery/petronas-family.jpg';
+import galleryHouseboatDining from '../assets/gallery/houseboat-dining.jpg';
+import galleryCruiseShipDock from '../assets/gallery/cruise-ship-dock.jpg';
 
 export const HERO_SLIDES = [
   {
@@ -312,200 +326,114 @@ export const TESTIMONIALS = [
 export const GALLERY_ITEMS = [
   {
     id: 1,
-    title: 'Misty Tea Plantations of Ooty',
-    location: 'Ooty, Tamil Nadu',
-    category: 'Local',
-    image:
-      'https://images.unsplash.com/photo-1589182373726-e4f658ab50f0?auto=format&fit=crop&w=1000&q=80',
-    tall: true,
+    title: 'Cordelia Cruise Group Expedition',
+    location: 'Luxury Sea Cruise Tour',
+    category: 'Cruise Tours',
+    image: galleryCruiseGroup,
+    portrait: false,
   },
   {
     id: 2,
-    title: 'Alleppey Sunset Houseboat Cruise',
-    location: 'Kerala Backwaters',
-    category: 'Domestic',
-    image:
-      'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
+    title: 'Sanctuary of Truth Heritage Visit',
+    location: 'Pattaya, Thailand',
+    category: 'International',
+    image: gallerySanctuaryThailand,
+    portrait: true,
   },
   {
     id: 3,
-    title: 'Golden Skyline Over Downtown Dubai',
-    location: 'Dubai, UAE',
+    title: 'Petronas Twin Towers Night Tour',
+    location: 'Kuala Lumpur, Malaysia',
     category: 'International',
-    image:
-      'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
+    image: galleryPetronasFamily,
+    portrait: true,
   },
   {
     id: 4,
-    title: 'Happy Travellers at Mountain Ridge',
-    location: 'Manali Group Expedition',
-    category: 'Group Memories',
-    image:
-      'https://images.unsplash.com/photo-1539635278303-d4002c07eae3?auto=format&fit=crop&w=1000&q=80',
-    tall: true,
+    title: 'Merdeka Square City Tour',
+    location: 'Kuala Lumpur, Malaysia',
+    category: 'International',
+    image: galleryMerdekaMalaysia,
+    portrait: false,
   },
   {
     id: 5,
-    title: 'Marina Bay & Supertrees Twilight',
-    location: 'Singapore',
-    category: 'International',
-    image:
-      'https://images.unsplash.com/photo-1525625293386-3f8f99389edd?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
+    title: 'Hill Station Family & Group Tour',
+    location: 'Western Ghats & Kerala',
+    category: 'Group Tours',
+    image: galleryHillStationGroup,
+    portrait: false,
   },
   {
     id: 6,
-    title: 'Shore Temple Heritage Coastline',
-    location: 'Mahabalipuram, Tamil Nadu',
-    category: 'Local',
-    image:
-      'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
+    title: 'Kerala Houseboat Dining Experience',
+    location: 'Alleppey Backwaters, Kerala',
+    category: 'Group Tours',
+    image: galleryHouseboatDining,
+    portrait: false,
   },
   {
     id: 7,
-    title: 'Royal Palaces & Desert Glow',
-    location: 'Jaipur & Udaipur, Rajasthan',
-    category: 'Domestic',
-    image:
-      'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1000&q=80',
-    tall: true,
+    title: 'Kerala Backwaters Boat Ride',
+    location: 'Alleppey, Kerala',
+    category: 'Group Tours',
+    image: galleryKeralaBoatRide,
+    portrait: false,
   },
   {
     id: 8,
-    title: 'Overwater Lagoon Villas',
-    location: 'Maldives Retreat',
-    category: 'International',
-    image:
-      'https://images.unsplash.com/photo-1573843981267-be1999ff37cd?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
+    title: 'Luxury AC Coach Group Departure',
+    location: 'South India Tour Package',
+    category: 'Group Tours',
+    image: galleryTourBusGroup,
+    portrait: false,
   },
   {
     id: 9,
-    title: 'Dal Lake Shikara Serenity',
-    location: 'Srinagar, Kashmir',
-    category: 'Domestic',
-    image:
-      'https://images.unsplash.com/photo-1598091383021-15ddea10925d?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
+    title: 'Happy Travellers En Route',
+    location: 'Comfortable AC Tempo Traveller',
+    category: 'Group Tours',
+    image: galleryCoachInteriorGroup,
+    portrait: false,
   },
   {
     id: 10,
-    title: 'Friends Celebrating Summit Views',
-    location: 'Kodaikanal Weekend Group',
-    category: 'Group Memories',
-    image:
-      'https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1000&q=80',
-    tall: true,
+    title: 'Ocean Horizon Cruise Moments',
+    location: 'Arabian Sea Cruise',
+    category: 'Cruise Tours',
+    image: galleryCruiseOceanTrio,
+    portrait: true,
   },
   {
     id: 11,
-    title: 'Tropical Beaches & Limestone Bays',
-    location: 'Phuket & Krabi, Thailand',
-    category: 'International',
-    image:
-      'https://images.unsplash.com/photo-1552465011-b4e21bf6e79a?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
+    title: 'Onboard Cruise Deck Memories',
+    location: 'Cordelia Cruises',
+    category: 'Cruise Tours',
+    image: galleryCruiseDuo,
+    portrait: true,
   },
   {
     id: 12,
-    title: 'Family Sunset Walk by the Sea',
-    location: 'South Goa Coastline',
-    category: 'Group Memories',
-    image:
-      'https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
+    title: 'SS Holidays Cruise Voyage',
+    location: 'High Seas Holiday Experience',
+    category: 'Cruise Tours',
+    image: galleryCruiseFounder,
+    portrait: true,
   },
   {
     id: 13,
-    title: 'Emerald Lake & Pine Woods',
-    location: 'Yercaud Hills, Tamil Nadu',
-    category: 'Local',
-    image:
-      'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1000&q=80',
-    tall: true,
+    title: 'SS Holidays Travel Desk',
+    location: 'Crawford Colony, Tiruchirappalli',
+    category: 'Our Office',
+    image: galleryOfficeDesk,
+    portrait: true,
   },
   {
     id: 14,
-    title: 'Misty Waterfall Valley Trail',
-    location: 'Kodaikanal, Tamil Nadu',
-    category: 'Local',
-    image:
-      'https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
-  },
-  {
-    id: 15,
-    title: 'Snow-Capped Himalayan Peaks',
-    location: 'Solang Valley, Manali',
-    category: 'Domestic',
-    image:
-      'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=80',
-    tall: true,
-  },
-  {
-    id: 16,
-    title: 'Palm-Lined Golden Beaches',
-    location: 'North Goa, India',
-    category: 'Domestic',
-    image:
-      'https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
-  },
-  {
-    id: 17,
-    title: 'Munnar Sunrise Over Tea Hills',
-    location: 'Munnar, Kerala',
-    category: 'Domestic',
-    image:
-      'https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
-  },
-  {
-    id: 18,
-    title: 'Petronas Twin Towers Night Glow',
-    location: 'Kuala Lumpur, Malaysia',
-    category: 'International',
-    image:
-      'https://images.unsplash.com/photo-1596422846543-75c6fc197f07?auto=format&fit=crop&w=1000&q=80',
-    tall: true,
-  },
-  {
-    id: 19,
-    title: 'Sacred Temple & Ocean Cliffs',
-    location: 'Uluwatu, Bali',
-    category: 'International',
-    image:
-      'https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
-  },
-  {
-    id: 20,
-    title: 'Arabian Desert Sunset Safari',
-    location: 'Dubai Desert Conservation, UAE',
-    category: 'International',
-    image:
-      'https://images.unsplash.com/photo-1451337516015-6b6e9a44a8a3?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
-  },
-  {
-    id: 21,
-    title: 'Joyful Group Boating Adventure',
-    location: 'Alleppey Family Tour',
-    category: 'Group Memories',
-    image:
-      'https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&w=1000&q=80',
-    tall: true,
-  },
-  {
-    id: 22,
-    title: 'Friends Road Trip Along Scenic Roads',
-    location: 'Nilgiris Custom Tour',
-    category: 'Group Memories',
-    image:
-      'https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1000&q=80',
-    tall: false,
+    title: 'Cordelia Cruise Ship Boarding',
+    location: 'Port Dock Departure',
+    category: 'Cruise Tours',
+    image: galleryCruiseShipDock,
+    portrait: true,
   },
 ];

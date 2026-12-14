@@ -18,6 +18,7 @@ import SectionHeading from '../components/SectionHeading';
 import ContactCTABanner from '../components/ContactCTABanner';
 import { COMPANY_CONFIG } from '../config/company';
 import { WHY_CHOOSE_US } from '../data/toursData';
+import aboutStoryImg from '../assets/about-story.jpg';
 
 const PLANNING_STEPS = [
   {
@@ -127,12 +128,12 @@ export default function About() {
           >
             <div className="overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
               <img
-                src="https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1200&q=85"
-                alt="SS Holidays travellers enjoying scenic mountain landscapes"
-                className="h-[420px] w-full object-cover"
+                src={aboutStoryImg}
+                alt="SS Holidays travellers onboard a luxury cruise holding the SS Holidays banner"
+                className="h-[380px] w-full object-cover object-[50%_32%] sm:h-[450px]"
               />
             </div>
-            <div className="mt-4 rounded-2xl border border-[#E5B85B]/35 bg-[#091B3A] p-5 text-white shadow-xl sm:absolute sm:-bottom-6 sm:left-6 sm:mt-0 sm:max-w-xs">
+            <div className="mt-4 rounded-2xl border border-[#E5B85B]/35 bg-[#091B3A] px-5 py-4 text-white shadow-xl sm:absolute sm:-bottom-7 sm:left-6 sm:mt-0 sm:max-w-xs">
               <p className="font-display text-xl font-bold text-[#F4CC75]">
                 &ldquo;Your Journey, Our Responsibility.&rdquo;
               </p>

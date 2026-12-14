@@ -6,7 +6,7 @@ import PageHeader from '../components/PageHeader';
 import ContactCTABanner from '../components/ContactCTABanner';
 import { GALLERY_ITEMS } from '../data/toursData';
 
-const GALLERY_FILTERS = ['All', 'Local', 'Domestic', 'International', 'Group Memories'];
+const GALLERY_FILTERS = ['All', 'International', 'Cruise Tours', 'Group Tours', 'Our Office'];
 
 export default function Gallery() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -71,8 +71,8 @@ export default function Gallery() {
             })}
           </div>
 
-          {/* Responsive Masonry Grid */}
-          <div className="columns-1 gap-5 space-y-5 sm:columns-2 lg:columns-3">
+          {/* Uniform Equal-Size Gallery Grid */}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visibleItems.map((item, idx) => (
               <motion.figure
                 key={item.id}
@@ -81,31 +81,48 @@ export default function Gallery() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3 }}
                 onClick={() => setLightboxIndex(idx)}
-                className="group relative cursor-pointer break-inside-avoid overflow-hidden rounded-2xl border border-[#E5B85B]/25 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E5B85B]/25 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
-                <img
-                  src={item.image}
-                  alt={`${item.title} — ${item.location}`}
-                  loading="lazy"
-                  className={`w-full object-cover transition-transform duration-700 group-hover:scale-105 ${
-                    item.tall ? 'h-80 sm:h-96' : 'h-60 sm:h-64'
-                  }`}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#061329]/85 via-[#061329]/15 to-transparent opacity-85 transition-opacity group-hover:opacity-95" />
-
-                <div className="absolute top-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#091B3A]/75 text-[#F4CC75] opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
-                  <Maximize2 className="h-4 w-4" />
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#091B3A]">
+                  {item.portrait ? (
+                    <>
+                      <img
+                        src={item.image}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-55 blur-lg"
+                      />
+                      <img
+                        src={item.image}
+                        alt={`${item.title} — ${item.location}`}
+                        loading="lazy"
+                        className="relative z-10 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </>
+                  ) : (
+                    <img
+                      src={item.image}
+                      alt={`${item.title} — ${item.location}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+                  )}
+                  <div className="absolute top-3.5 right-3.5 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#091B3A]/80 text-[#F4CC75] opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
+                    <Maximize2 className="h-4 w-4" />
+                  </div>
                 </div>
 
-                <figcaption className="absolute right-4 bottom-4 left-4 text-white">
-                  <span className="inline-block rounded-full bg-[#E5B85B]/90 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#091B3A] uppercase">
-                    {item.category}
-                  </span>
-                  <h3 className="font-display mt-1.5 text-lg font-bold leading-snug text-white">
-                    {item.title}
-                  </h3>
-                  <p className="mt-0.5 flex items-center gap-1 text-xs text-white/80">
-                    <MapPin className="h-3.5 w-3.5 text-[#F4CC75]" />
+                <figcaption className="flex flex-1 flex-col justify-between border-t border-[#E5B85B]/25 bg-white px-4 py-3.5">
+                  <div>
+                    <span className="inline-block rounded-full bg-[#FAF6EE] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#C8993B] uppercase ring-1 ring-[#E5B85B]/40">
+                      {item.category}
+                    </span>
+                    <h3 className="font-display mt-1.5 text-base font-bold leading-snug text-[#091B3A]">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="mt-1 flex items-center gap-1 text-xs text-[#4B5870]">
+                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C8993B]" />
                     <span>{item.location}</span>
                   </p>
                 </figcaption>

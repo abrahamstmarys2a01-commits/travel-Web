@@ -21,7 +21,8 @@ import PageTransition from '../components/PageTransition';
 import HeroSection from '../components/HeroSection';
 import SectionHeading from '../components/SectionHeading';
 import ContactCTABanner from '../components/ContactCTABanner';
-import servicesTravelersImg from '../assets/services-travelers.jpg';
+import servicesSsHolidaysImg from '../assets/services-ss-holidays.jpg';
+import introOfficeImg from '../assets/intro-office.jpg';
 import { COMPANY_CONFIG } from '../config/company';
 import {
   BOOKING_FACILITIES,
@@ -149,9 +150,9 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="overflow-hidden rounded-[2rem] rounded-tl-[5.5rem] border-4 border-[#E5B85B]/75 bg-white shadow-2xl">
                   <img
-                    src={servicesTravelersImg}
-                    alt="Happy travellers celebrating together overlooking scenic mountain ranges"
-                    className="h-72 w-full object-cover sm:h-80"
+                    src={servicesSsHolidaysImg}
+                    alt="SS Holidays representative holding the SS Holidays Exploring the World banner"
+                    className="h-80 w-full object-cover object-top sm:h-[340px]"
                   />
                 </div>
               </div>
@@ -188,13 +189,12 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
       {/* 4. Company Introduction */}
       <section className="bg-white py-16 sm:py-20">
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
-          <div className="relative">
+          <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
             <div className="overflow-hidden rounded-3xl border border-[#E5B85B]/35 shadow-xl">
               <img
-                src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=85"
-                alt="Scenic mountain lake destination curated by SS Holidays"
-                loading="lazy"
-                className="h-80 w-full object-cover sm:h-96"
+                src={introOfficeImg}
+                alt="SS Holidays office travel desk with SS Holidays Exploring the World backdrop"
+                className="h-[360px] w-full object-cover object-[50%_22%] sm:h-[440px]"
               />
             </div>
             <div className="mt-4 inline-flex items-center gap-3 rounded-2xl border border-[#E5B85B]/35 bg-[#091B3A] px-5 py-3.5 text-white shadow-lg sm:absolute sm:-right-4 sm:-bottom-5 sm:mt-0">
