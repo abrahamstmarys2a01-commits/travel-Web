@@ -1,6 +1,9 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { useLocation, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'next/navigation';
 import {
+  AlertCircle,
   CheckCircle2,
   Clock,
   Copy,
@@ -10,7 +13,6 @@ import {
   MessageCircle,
   Phone,
   Send,
-  AlertCircle,
 } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import PageHeader from '../components/PageHeader';
@@ -35,22 +37,20 @@ const BUDGET_OPTIONS = [
   'Flexible — Need Guidance',
 ];
 
-function resolveInitialSelection(searchParams, locationState) {
-  const rawCategory = locationState?.category || searchParams.get('category') || 'Local Tour';
+function resolveInitialSelection(searchParams) {
+  const rawCategory = searchParams.get('category') || 'Local Tour';
   const validCategory = TOUR_CATEGORY_OPTIONS.includes(rawCategory) ? rawCategory : 'Local Tour';
   const destinations = CATEGORY_DESTINATIONS[validCategory] || [];
-  const rawDestination = locationState?.destination || searchParams.get('destination') || '';
+  const rawDestination = searchParams.get('destination') || '';
   const matchedDestination = destinations.includes(rawDestination)
     ? rawDestination
     : destinations[0] || '';
   return { category: validCategory, destination: matchedDestination };
 }
 
-export default function Contact() {
-  const [searchParams] = useSearchParams();
-  const location = useLocation();
-
-  const initial = resolveInitialSelection(searchParams, location.state);
+export default function ContactView() {
+  const searchParams = useSearchParams();
+  const initial = resolveInitialSelection(searchParams);
 
   const [formData, setFormData] = useState({
     fullName: '',
@@ -64,18 +64,18 @@ export default function Contact() {
   });
 
   const [errors, setErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
   const [submissionState, setSubmissionState] = useState(null);
   const [copied, setCopied] = useState(false);
 
-  // Sync prefilled selection when navigating from Services or Footer links
   useEffect(() => {
-    const resolved = resolveInitialSelection(searchParams, location.state);
+    const resolved = resolveInitialSelection(searchParams);
     setFormData((prev) => ({
       ...prev,
       tourCategory: resolved.category,
       destination: resolved.destination,
     }));
-  }, [searchParams, location.state]);
+  }, [searchParams]);
 
   const availableDestinations = CATEGORY_DESTINATIONS[formData.tourCategory] || [];
 
@@ -111,7 +111,7 @@ export default function Contact() {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const formatEnquiryMessage = () => {
+  const formatClientFallbackMessage = () => {
     const lines = [
       `*New Tour Enquiry — ${COMPANY_CONFIG.fullName}*`,
       `----------------------------------`,
@@ -129,7 +129,7 @@ export default function Contact() {
     return lines.join('\n');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) {
       setSubmissionState({
@@ -139,8 +139,33 @@ export default function Contact() {
       return;
     }
 
-    const message = formatEnquiryMessage();
-    const whatsappUrl = buildWhatsAppUrl(message);
+    setSubmitting(true);
+    let whatsappUrl = '';
+    let message = '';
+
+    try {
+      const response = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        setSubmissionState({
+          type: 'error',
+          text: result.error || 'Unable to process your enquiry. Please check your details.',
+        });
+        setSubmitting(false);
+        return;
+      }
+      whatsappUrl = result.whatsappUrl;
+      message = result.message;
+    } catch {
+      message = formatClientFallbackMessage();
+      whatsappUrl = buildWhatsAppUrl(message);
+    } finally {
+      setSubmitting(false);
+    }
 
     setSubmissionState({
       type: 'success',
@@ -174,7 +199,7 @@ export default function Contact() {
 
       <section className="bg-[#FAF6EE] py-14 sm:py-18">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-          {/* Left Column: Contact Info + Google Map */}
+          {/* Left Column */}
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-3xl border border-[#E5B85B]/30 bg-[#091B3A] p-7 text-white shadow-xl sm:p-8">
               <span className="text-xs font-semibold tracking-[0.2em] text-[#F4CC75] uppercase">
@@ -265,7 +290,6 @@ export default function Contact() {
               </div>
             </div>
 
-            {/* Google Maps Embed */}
             <div className="overflow-hidden rounded-3xl border border-[#E5B85B]/30 bg-white shadow-md">
               <div className="border-b border-[#E5B85B]/20 px-5 py-3">
                 <h3 className="font-display text-base font-bold text-[#091B3A]">
@@ -282,7 +306,7 @@ export default function Contact() {
             </div>
           </div>
 
-          {/* Right Column: WhatsApp Travel Enquiry Form */}
+          {/* Right Column: Enquiry Form */}
           <div className="lg:col-span-7">
             <div className="rounded-3xl border border-[#E5B85B]/35 bg-white p-6 shadow-xl sm:p-10">
               <div className="border-b border-[#E5B85B]/20 pb-5">
@@ -298,7 +322,6 @@ export default function Contact() {
                 </p>
               </div>
 
-              {/* Feedback Banner */}
               {submissionState && (
                 <div
                   role="alert"
@@ -344,7 +367,6 @@ export default function Contact() {
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
                 <div className="grid gap-5 sm:grid-cols-2">
-                  {/* 1. Full Name */}
                   <div>
                     <label
                       htmlFor="fullName"
@@ -371,7 +393,6 @@ export default function Contact() {
                     )}
                   </div>
 
-                  {/* 2. Mobile Number */}
                   <div>
                     <label
                       htmlFor="mobileNumber"
@@ -402,7 +423,6 @@ export default function Contact() {
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-2">
-                  {/* 3. Tour Category */}
                   <div>
                     <label
                       htmlFor="tourCategory"
@@ -425,7 +445,6 @@ export default function Contact() {
                     </select>
                   </div>
 
-                  {/* 4. Dynamic Destination */}
                   <div>
                     <label
                       htmlFor="destination"
@@ -450,7 +469,6 @@ export default function Contact() {
                 </div>
 
                 <div className="grid gap-5 sm:grid-cols-3">
-                  {/* 5. Number of Travellers */}
                   <div>
                     <label
                       htmlFor="travellers"
@@ -471,7 +489,6 @@ export default function Contact() {
                     />
                   </div>
 
-                  {/* 6. Preferred Travel Date */}
                   <div>
                     <label
                       htmlFor="travelDate"
@@ -489,7 +506,6 @@ export default function Contact() {
                     />
                   </div>
 
-                  {/* 7. Expected Budget */}
                   <div>
                     <label
                       htmlFor="budget"
@@ -513,7 +529,6 @@ export default function Contact() {
                   </div>
                 </div>
 
-                {/* 8. Additional Requirements */}
                 <div>
                   <label
                     htmlFor="requirements"
@@ -535,10 +550,11 @@ export default function Contact() {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#091B3A] to-[#133163] px-8 py-4 text-base font-semibold text-[#F4CC75] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl"
+                    disabled={submitting}
+                    className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#091B3A] to-[#133163] px-8 py-4 text-base font-semibold text-[#F4CC75] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-65"
                   >
                     <Send className="h-4 w-4" />
-                    <span>Send Enquiry via WhatsApp</span>
+                    <span>{submitting ? 'Preparing Enquiry...' : 'Send Enquiry via WhatsApp'}</span>
                   </button>
                   <p className="mt-3 text-center text-xs text-[#6B768B]">
                     Clicking submit opens WhatsApp with your formatted enquiry so you can review

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 
 export default function ContactCTABanner({
@@ -15,7 +15,7 @@ export default function ContactCTABanner({
         </div>
 
         <Link
-          to="/contact"
+          href="/contact"
           className="inline-flex shrink-0 items-center gap-2.5 rounded-full bg-gradient-to-r from-[#E5B85B] to-[#F4CC75] px-7 py-3.5 text-sm font-semibold text-[#091B3A] shadow-lg shadow-black/30 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
         >
           <span>{buttonLabel}</span>

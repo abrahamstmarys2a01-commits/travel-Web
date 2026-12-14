@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { ArrowRight, Globe, MapPin, Plane } from 'lucide-react';
 import { HERO_SLIDES } from '../data/toursData';
 
@@ -24,20 +26,23 @@ export default function HeroSection({ slides = HERO_SLIDES }) {
   return (
     <section className="relative min-h-[78vh] w-full overflow-hidden bg-[#061329] text-white sm:min-h-[84vh]">
       {/* Background Slides */}
-      {slides.map((slide, index) => (
-        <div
-          key={slide.id}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-            index === activeSlide ? 'opacity-100' : 'pointer-events-none opacity-0'
-          }`}
-        >
-          <img
-            src={slide.image}
-            alt={slide.alt}
-            className="h-full w-full object-cover object-center"
-          />
-        </div>
-      ))}
+      {slides.map((slide, index) => {
+        const imgSrc = typeof slide.image === 'string' ? slide.image : slide.image.src;
+        return (
+          <div
+            key={slide.id}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              index === activeSlide ? 'opacity-100' : 'pointer-events-none opacity-0'
+            }`}
+          >
+            <img
+              src={imgSrc}
+              alt={slide.alt}
+              className="h-full w-full object-cover object-center"
+            />
+          </div>
+        );
+      })}
 
       {/* Navy Vignette Overlay matching luxury hero layout */}
       <div className="absolute inset-0 bg-gradient-to-r from-[#061329]/92 via-[#091B3A]/68 to-[#091B3A]/15" />
@@ -58,7 +63,7 @@ export default function HeroSection({ slides = HERO_SLIDES }) {
           {/* Primary Gold Pill CTA */}
           <div className="mt-8">
             <Link
-              to="/services"
+              href="/services"
               className="inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-[#E5B85B] to-[#F4CC75] px-8 py-3.5 text-base font-semibold text-[#091B3A] shadow-xl shadow-black/30 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-105"
             >
               <span>Explore Tours</span>
@@ -66,14 +71,14 @@ export default function HeroSection({ slides = HERO_SLIDES }) {
             </Link>
           </div>
 
-          {/* Inline Category Quick Links matching reference image */}
+          {/* Inline Category Quick Links */}
           <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-white/95">
             {QUICK_CATEGORIES.map((item, idx) => {
               const Icon = item.icon;
               return (
                 <div key={item.label} className="flex items-center gap-6">
                   <Link
-                    to={item.to}
+                    href={item.to}
                     className="group inline-flex items-center gap-2.5 transition hover:text-[#F4CC75]"
                   >
                     <span className="flex h-7 w-7 items-center justify-center rounded-full border border-[#E5B85B]/70 bg-[#091B3A]/60 text-[#F4CC75] transition group-hover:bg-[#E5B85B] group-hover:text-[#091B3A]">

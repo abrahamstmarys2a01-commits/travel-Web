@@ -1,5 +1,7 @@
+'use client';
+
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { ArrowRight, CarFront, Check, Clock, FileCheck2, MapPin, Sparkles, TrainFront } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
@@ -16,10 +18,9 @@ const FACILITY_ICONS = {
 
 const FILTER_TABS = ['All', 'Local Tour', 'Domestic Tour', 'International Tour', 'Customized Tour'];
 
-export default function Services() {
-  const navigate = useNavigate();
+export default function ServicesView() {
+  const router = useRouter();
   const [activeFilter, setActiveFilter] = useState('All');
-  // Track selected destination chip per tour card so clicking Enquire Now prefills that exact destination
   const [selectedDestByCard, setSelectedDestByCard] = useState({});
 
   const filteredTours =
@@ -40,12 +41,7 @@ export default function Services() {
       category: tour.category,
       destination: chosenDestination,
     });
-    navigate(`/contact?${params.toString()}`, {
-      state: {
-        category: tour.category,
-        destination: chosenDestination,
-      },
-    });
+    router.push(`/contact?${params.toString()}`);
   };
 
   return (
@@ -98,7 +94,6 @@ export default function Services() {
                   transition={{ duration: 0.4, delay: idx * 0.06 }}
                   className="group flex flex-col overflow-hidden rounded-3xl border border-[#E5B85B]/30 bg-white shadow-md transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
                 >
-                  {/* Card Image */}
                   <div className="relative h-64 overflow-hidden sm:h-72">
                     <img
                       src={tour.image}
@@ -128,14 +123,12 @@ export default function Services() {
                     </div>
                   </div>
 
-                  {/* Card Body */}
                   <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
                     <div>
                       <p className="text-sm leading-relaxed text-[#4B5870] sm:text-base">
                         {tour.shortDescription}
                       </p>
 
-                      {/* Selectable Available Destinations */}
                       <div className="mt-5">
                         <div className="flex items-center justify-between">
                           <span className="flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#091B3A] uppercase">
@@ -168,7 +161,6 @@ export default function Services() {
                         </div>
                       </div>
 
-                      {/* Highlights */}
                       <ul className="mt-5 space-y-2 border-t border-[#E5B85B]/20 pt-4 text-xs text-[#4B5870] sm:text-sm">
                         {tour.highlights.map((hl) => (
                           <li key={hl} className="flex items-center gap-2">
@@ -179,7 +171,6 @@ export default function Services() {
                       </ul>
                     </div>
 
-                    {/* Enquire Now CTA */}
                     <div className="mt-6 flex flex-col items-stretch justify-between gap-3 border-t border-[#E5B85B]/20 pt-5 sm:flex-row sm:items-center">
                       <div className="text-xs text-[#4B5870]">
                         Selected:{' '}
@@ -204,7 +195,7 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Included Travel Facilities */}
+      {/* Passport, Visa, Cabs & Train Bookings */}
       <section className="bg-white py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading

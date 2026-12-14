@@ -3,6 +3,10 @@ node_modules
 .pnp
 .pnp.*
 
+# Next.js
+.next/
+out/
+
 # Production build
 dist
 dist-ssr
@@ -14,3 +18,4 @@ dist-ssr
 *.local
 .DS_Store
 .vercel
+next-env.d.ts

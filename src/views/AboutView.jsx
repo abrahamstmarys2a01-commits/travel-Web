@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
   Award,
@@ -61,7 +63,7 @@ const ICON_MAP = {
   Headphones: HeartHandshake,
 };
 
-export default function About() {
+export default function AboutView() {
   return (
     <PageTransition>
       <PageHeader
@@ -104,14 +106,14 @@ export default function About() {
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
-                to="/services"
+                href="/services"
                 className="inline-flex items-center gap-2 rounded-full bg-[#091B3A] px-6 py-3 text-sm font-semibold text-[#F4CC75] shadow-md transition hover:bg-[#0F2952]"
               >
                 <MapPinned className="h-4 w-4" />
                 <span>Explore Tour Categories</span>
               </Link>
               <Link
-                to="/contact"
+                href="/contact"
                 className="inline-flex items-center gap-2 rounded-full border border-[#091B3A]/25 bg-white px-6 py-3 text-sm font-semibold text-[#091B3A] transition hover:border-[#C8993B] hover:bg-[#F3ECDD]"
               >
                 <span>Speak With a Planner</span>
@@ -128,7 +130,7 @@ export default function About() {
           >
             <div className="overflow-hidden rounded-3xl border-4 border-white shadow-2xl">
               <img
-                src={aboutStoryImg}
+                src={aboutStoryImg.src}
                 alt="SS Holidays travellers onboard a luxury cruise holding the SS Holidays banner"
                 className="h-[380px] w-full object-cover object-[50%_32%] sm:h-[450px]"
               />

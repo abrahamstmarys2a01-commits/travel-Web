@@ -1,11 +1,18 @@
+'use client';
+
 import { motion } from 'framer-motion';
 
 export default function PageHeader({ eyebrow, title, subtitle, backgroundImage }) {
+  const bgSrc =
+    backgroundImage && typeof backgroundImage !== 'string'
+      ? backgroundImage.src
+      : backgroundImage;
+
   return (
     <section className="relative overflow-hidden bg-[#091B3A] py-20 text-white sm:py-24">
-      {backgroundImage && (
+      {bgSrc && (
         <img
-          src={backgroundImage}
+          src={bgSrc}
           alt=""
           className="absolute inset-0 h-full w-full object-cover opacity-25"
         />

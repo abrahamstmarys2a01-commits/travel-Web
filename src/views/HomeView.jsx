@@ -1,4 +1,6 @@
-import { Link } from 'react-router-dom';
+'use client';
+
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -54,7 +56,7 @@ const WHY_ICONS = {
   Headphones,
 };
 
-export default function Home({ heroSlides = HERO_SLIDES }) {
+export default function HomeView({ heroSlides = HERO_SLIDES }) {
   const featuredCategories = TOUR_CATEGORIES.slice(0, 3);
 
   return (
@@ -62,7 +64,7 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
       {/* 1. Full-Screen Luxury Hero Section */}
       <HeroSection slides={heroSlides} />
 
-      {/* 2. Popular Destinations (5-card row matching reference UI) */}
+      {/* 2. Popular Destinations */}
       <section className="bg-[#FAF6EE] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -80,7 +82,7 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
                 transition={{ duration: 0.4, delay: idx * 0.06 }}
               >
                 <Link
-                  to={`/contact?category=${encodeURIComponent(dest.category)}&destination=${encodeURIComponent(dest.name)}`}
+                  href={`/contact?category=${encodeURIComponent(dest.category)}&destination=${encodeURIComponent(dest.name)}`}
                   className="group relative block h-44 overflow-hidden rounded-2xl border border-[#E5B85B]/30 bg-[#091B3A] shadow-md transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl sm:h-48"
                 >
                   <img
@@ -103,11 +105,10 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
         </div>
       </section>
 
-      {/* 3. Our Travel Services (Matching reference UI layout with curved right photo) */}
+      {/* 3. Our Travel Services */}
       <section className="relative overflow-hidden bg-gradient-to-r from-[#F4F6FA] via-[#FAF8F3] to-[#F3EDE0] py-14 sm:py-18">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            {/* Left/Center Cards */}
             <div className="lg:col-span-8">
               <SectionHeading
                 title="Our Travel Services"
@@ -139,7 +140,6 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
               </div>
             </div>
 
-            {/* Right Curved Scenic Traveler Photo matching reference UI */}
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               whileInView={{ opacity: 1, scale: 1 }}
@@ -150,7 +150,7 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="overflow-hidden rounded-[2rem] rounded-tl-[5.5rem] border-4 border-[#E5B85B]/75 bg-white shadow-2xl">
                   <img
-                    src={servicesSsHolidaysImg}
+                    src={servicesSsHolidaysImg.src}
                     alt="SS Holidays representative holding the SS Holidays Exploring the World banner"
                     className="h-80 w-full object-cover object-top sm:h-[340px]"
                   />
@@ -166,7 +166,7 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
               return (
                 <Link
                   key={fac.id}
-                  to={`/contact?category=${encodeURIComponent(fac.category)}&destination=${encodeURIComponent(fac.defaultOption)}`}
+                  href={`/contact?category=${encodeURIComponent(fac.category)}&destination=${encodeURIComponent(fac.defaultOption)}`}
                   className="group flex items-start gap-4 rounded-2xl border border-[#E5B85B]/35 bg-white/95 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#C8993B] hover:shadow-lg"
                 >
                   <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#091B3A] text-[#F4CC75] transition group-hover:bg-[#E5B85B] group-hover:text-[#091B3A]">
@@ -192,7 +192,7 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
           <div className="relative mx-auto w-full max-w-lg lg:max-w-none">
             <div className="overflow-hidden rounded-3xl border border-[#E5B85B]/35 shadow-xl">
               <img
-                src={introOfficeImg}
+                src={introOfficeImg.src}
                 alt="SS Holidays office travel desk with SS Holidays Exploring the World backdrop"
                 className="h-[360px] w-full object-cover object-[50%_22%] sm:h-[440px]"
               />
@@ -224,14 +224,14 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
-                to="/about"
+                href="/about"
                 className="inline-flex items-center gap-2 rounded-full bg-[#091B3A] px-6 py-3 text-sm font-semibold text-[#F4CC75] shadow-md transition hover:bg-[#133163]"
               >
                 <span>Discover Our Story</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                to="/gallery"
+                href="/gallery"
                 className="inline-flex items-center gap-2 rounded-full border border-[#091B3A]/20 bg-[#FAF6EE] px-6 py-3 text-sm font-semibold text-[#091B3A] transition hover:border-[#C8993B]"
               >
                 <span>View Travel Gallery</span>
@@ -241,7 +241,7 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
         </div>
       </section>
 
-      {/* 5. Local, Domestic & International Tour Categories */}
+      {/* 5. Tour Categories */}
       <section className="bg-[#FAF6EE] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -294,13 +294,13 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
 
                   <div className="mt-6 flex items-center justify-between border-t border-[#E5B85B]/20 pt-4">
                     <Link
-                      to={`/services#${tour.id}`}
+                      href={`/services#${tour.id}`}
                       className="text-xs font-semibold text-[#091B3A] underline-offset-4 hover:text-[#C8993B] hover:underline"
                     >
                       View Details
                     </Link>
                     <Link
-                      to={`/contact?category=${encodeURIComponent(tour.category)}&destination=${encodeURIComponent(tour.destinations[0])}`}
+                      href={`/contact?category=${encodeURIComponent(tour.category)}&destination=${encodeURIComponent(tour.destinations[0])}`}
                       className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#E5B85B] to-[#F4CC75] px-4 py-2 text-xs font-semibold text-[#091B3A] shadow-sm transition hover:brightness-105"
                     >
                       <span>Enquire Now</span>
@@ -314,7 +314,7 @@ export default function Home({ heroSlides = HERO_SLIDES }) {
 
           <div className="mt-10 text-center">
             <Link
-              to="/services"
+              href="/services"
               className="inline-flex items-center gap-2 rounded-full border border-[#091B3A]/20 bg-white px-7 py-3 text-sm font-semibold text-[#091B3A] shadow-sm transition hover:border-[#C8993B] hover:bg-[#091B3A] hover:text-[#F4CC75]"
             >
               <span>Explore All Tour Categories &amp; Custom Tours</span>

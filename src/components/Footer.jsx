@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import { Clock, Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { COMPANY_CONFIG, buildWhatsAppUrl } from '../config/company';
 import { BrandLogo } from './Navbar';
@@ -43,7 +43,7 @@ export default function Footer() {
               ].map((link) => (
                 <li key={link.to}>
                   <Link
-                    to={link.to}
+                    href={link.to}
                     className="inline-flex items-center text-white/75 transition hover:translate-x-1 hover:text-[#F4CC75]"
                   >
                     {link.label}
@@ -77,7 +77,7 @@ export default function Footer() {
               ].map((item) => (
                 <li key={item.category}>
                   <Link
-                    to={`/contact?category=${encodeURIComponent(item.category)}&destination=${encodeURIComponent(item.dest)}`}
+                    href={`/contact?category=${encodeURIComponent(item.category)}&destination=${encodeURIComponent(item.dest)}`}
                     className="inline-flex items-center text-white/75 transition hover:translate-x-1 hover:text-[#F4CC75]"
                   >
                     {item.label}

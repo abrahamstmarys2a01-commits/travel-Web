@@ -1,21 +1,51 @@
-import { useEffect, useState } from 'react';
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, MapPin, Maximize2, X } from 'lucide-react';
 import PageTransition from '../components/PageTransition';
 import PageHeader from '../components/PageHeader';
 import ContactCTABanner from '../components/ContactCTABanner';
-import { GALLERY_ITEMS } from '../data/toursData';
+import { GALLERY_ITEMS as STATIC_FALLBACK } from '../data/toursData';
 
-const GALLERY_FILTERS = ['All', 'International', 'Cruise Tours', 'Group Tours', 'Our Office'];
+const PREFERRED_ORDER = [
+  'International',
+  'Cruise Tours',
+  'Group Tours',
+  'Local',
+  'Domestic',
+  'Our Office',
+];
 
-export default function Gallery() {
+function getImageSrc(img) {
+  return typeof img === 'string' ? img : img.src;
+}
+
+export default function GalleryView({ items }) {
+  const galleryItems = useMemo(() => {
+    if (Array.isArray(items) && items.length > 0) return items;
+    return STATIC_FALLBACK.map((item) => ({
+      ...item,
+      image: getImageSrc(item.image),
+    }));
+  }, [items]);
+
+  const filterTabs = useMemo(() => {
+    const present = new Set(galleryItems.map((i) => i.category));
+    const ordered = PREFERRED_ORDER.filter((cat) => present.has(cat));
+    for (const cat of present) {
+      if (!ordered.includes(cat)) ordered.push(cat);
+    }
+    return ['All', ...ordered];
+  }, [galleryItems]);
+
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   const visibleItems =
     activeCategory === 'All'
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter((item) => item.category === activeCategory);
+      ? galleryItems
+      : galleryItems.filter((item) => item.category === activeCategory);
 
   const activePhoto = lightboxIndex !== null ? visibleItems[lightboxIndex] : null;
 
@@ -50,9 +80,8 @@ export default function Gallery() {
 
       <section className="bg-[#FAF6EE] py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Category Filter Pills */}
           <div className="mb-10 flex flex-wrap items-center justify-center gap-2.5">
-            {GALLERY_FILTERS.map((cat) => {
+            {filterTabs.map((cat) => {
               const active = activeCategory === cat;
               return (
                 <button
@@ -71,68 +100,69 @@ export default function Gallery() {
             })}
           </div>
 
-          {/* Uniform Equal-Size Gallery Grid */}
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {visibleItems.map((item, idx) => (
-              <motion.figure
-                key={item.id}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.3 }}
-                onClick={() => setLightboxIndex(idx)}
-                className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E5B85B]/25 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#091B3A]">
-                  {item.portrait ? (
-                    <>
+            {visibleItems.map((item, idx) => {
+              const src = getImageSrc(item.image);
+              return (
+                <motion.figure
+                  key={item.id}
+                  layout
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3 }}
+                  onClick={() => setLightboxIndex(idx)}
+                  className="group relative flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#E5B85B]/25 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#091B3A]">
+                    {item.portrait ? (
+                      <>
+                        <img
+                          src={src}
+                          alt=""
+                          aria-hidden="true"
+                          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-55 blur-lg"
+                        />
+                        <img
+                          src={src}
+                          alt={`${item.title} — ${item.location}`}
+                          loading="lazy"
+                          className="relative z-10 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                        />
+                      </>
+                    ) : (
                       <img
-                        src={item.image}
-                        alt=""
-                        aria-hidden="true"
-                        className="absolute inset-0 h-full w-full scale-110 object-cover opacity-55 blur-lg"
-                      />
-                      <img
-                        src={item.image}
+                        src={src}
                         alt={`${item.title} — ${item.location}`}
                         loading="lazy"
-                        className="relative z-10 h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+                        className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
                       />
-                    </>
-                  ) : (
-                    <img
-                      src={item.image}
-                      alt={`${item.title} — ${item.location}`}
-                      loading="lazy"
-                      className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
-                  <div className="absolute top-3.5 right-3.5 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#091B3A]/80 text-[#F4CC75] opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
-                    <Maximize2 className="h-4 w-4" />
+                    )}
+                    <div className="absolute top-3.5 right-3.5 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#091B3A]/80 text-[#F4CC75] opacity-0 backdrop-blur-sm transition-all duration-300 group-hover:opacity-100">
+                      <Maximize2 className="h-4 w-4" />
+                    </div>
                   </div>
-                </div>
 
-                <figcaption className="flex flex-1 flex-col justify-between border-t border-[#E5B85B]/25 bg-white px-4 py-3.5">
-                  <div>
-                    <span className="inline-block rounded-full bg-[#FAF6EE] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#C8993B] uppercase ring-1 ring-[#E5B85B]/40">
-                      {item.category}
-                    </span>
-                    <h3 className="font-display mt-1.5 text-base font-bold leading-snug text-[#091B3A]">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="mt-1 flex items-center gap-1 text-xs text-[#4B5870]">
-                    <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C8993B]" />
-                    <span>{item.location}</span>
-                  </p>
-                </figcaption>
-              </motion.figure>
-            ))}
+                  <figcaption className="flex flex-1 flex-col justify-between border-t border-[#E5B85B]/25 bg-white px-4 py-3.5">
+                    <div>
+                      <span className="inline-block rounded-full bg-[#FAF6EE] px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-[#C8993B] uppercase ring-1 ring-[#E5B85B]/40">
+                        {item.category}
+                      </span>
+                      <h3 className="font-display mt-1.5 text-base font-bold leading-snug text-[#091B3A]">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <p className="mt-1 flex items-center gap-1 text-xs text-[#4B5870]">
+                      <MapPin className="h-3.5 w-3.5 shrink-0 text-[#C8993B]" />
+                      <span>{item.location}</span>
+                    </p>
+                  </figcaption>
+                </motion.figure>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* Lightbox Modal */}
       <AnimatePresence>
         {activePhoto && (
           <motion.div
@@ -163,7 +193,7 @@ export default function Gallery() {
 
               <div className="relative bg-black">
                 <img
-                  src={activePhoto.image}
+                  src={getImageSrc(activePhoto.image)}
                   alt={activePhoto.title}
                   className="max-h-[72vh] w-full object-contain"
                 />
