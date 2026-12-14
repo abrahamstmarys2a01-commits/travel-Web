@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Clock, Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
+import { Clock, Instagram, Mail, MapPin, Phone, MessageCircle } from 'lucide-react';
 import { COMPANY_CONFIG, buildWhatsAppUrl } from '../config/company';
 import { BrandLogo } from './Navbar';
 
@@ -120,6 +120,17 @@ export default function Footer() {
                   className="break-all transition hover:text-[#F4CC75]"
                 >
                   {COMPANY_CONFIG.email}
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Instagram className="h-3.5 w-3.5 shrink-0 text-[#E5B85B]" />
+                <a
+                  href={COMPANY_CONFIG.socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition hover:text-[#F4CC75]"
+                >
+                  {COMPANY_CONFIG.instagramHandle}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">

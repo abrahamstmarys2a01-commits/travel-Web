@@ -11,7 +11,7 @@ import {
   Sparkles,
   UploadCloud,
 } from 'lucide-react';
-import AdminShell from '../../components/admin/AdminShell';
+import AdminShell from '../../../components/admin/AdminShell';
 
 export default function AdminDashboardPage() {
   const [enquiries, setEnquiries] = useState([]);

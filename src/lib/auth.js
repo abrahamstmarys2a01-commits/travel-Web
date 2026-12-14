@@ -34,6 +34,5 @@ export function getSessionCookieOptions() {
     sameSite: 'lax',
     secure: process.env.NODE_ENV === 'production',
     path: '/',
-    maxAge: SESSION_MAX_AGE_SECONDS,
   };
 }

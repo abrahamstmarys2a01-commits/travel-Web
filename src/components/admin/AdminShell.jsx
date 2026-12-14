@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import {
   ExternalLink,
   Image as ImageIcon,
@@ -22,17 +22,19 @@ const ADMIN_NAV = [
 
 export default function AdminShell({ title, subtitle, children }) {
   const pathname = usePathname();
-  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [loggingOut, setLoggingOut] = useState(false);
 
   const handleLogout = async () => {
     setLoggingOut(true);
     try {
-      await fetch('/api/admin/logout', { method: 'POST' });
+      await fetch('/api/admin/logout', {
+        method: 'POST',
+        credentials: 'include',
+        cache: 'no-store',
+      });
     } finally {
-      router.push('/admin/login');
-      router.refresh();
+      window.location.replace('/admin/login');
     }
   };
 

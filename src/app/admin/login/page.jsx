@@ -2,14 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { AlertCircle, ArrowLeft, Lock, Mail } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Eye, EyeOff, Lock, Mail } from 'lucide-react';
 import ssHolidaysLogo from '../../../assets/ss-holidays-logo.png';
 
 export default function AdminLoginPage() {
-  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
@@ -30,8 +29,7 @@ export default function AdminLoginPage() {
         setLoading(false);
         return;
       }
-      router.push('/admin');
-      router.refresh();
+      window.location.replace('/admin');
     } catch {
       setError('Unable to reach server. Please try again.');
       setLoading(false);
@@ -89,13 +87,22 @@ export default function AdminLoginPage() {
               <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#6B768B]" />
               <input
                 id="password"
-                type="password"
+                type={showPassword ? 'text' : 'password'}
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter admin password"
-                className="w-full rounded-xl border border-[#091B3A]/20 bg-[#FAF6EE]/60 py-3 pr-4 pl-10 text-sm text-[#091B3A] focus:border-[#C8993B] focus:bg-white focus:outline-none"
+                className="w-full rounded-xl border border-[#091B3A]/20 bg-[#FAF6EE]/60 py-3 pr-11 pl-10 text-sm text-[#091B3A] focus:border-[#C8993B] focus:bg-white focus:outline-none"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                title={showPassword ? 'Hide password' : 'Show password'}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                className="absolute top-1/2 right-2.5 z-10 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-[#091B3A]/70 transition hover:bg-[#FAF6EE] hover:text-[#091B3A]"
+              >
+                {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              </button>
             </div>
           </div>
 

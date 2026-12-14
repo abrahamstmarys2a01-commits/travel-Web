@@ -8,6 +8,7 @@ import {
   Clock,
   Copy,
   ExternalLink,
+  Instagram,
   Mail,
   MapPin,
   MessageCircle,
@@ -266,6 +267,25 @@ export default function ContactView() {
                     <p className="mt-0.5 break-all text-base font-semibold text-white">
                       {COMPANY_CONFIG.email}
                     </p>
+                    <p className="text-xs text-white/65">Tap to send us an email</p>
+                  </div>
+                </a>
+
+                <a
+                  href={COMPANY_CONFIG.socialLinks.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-start gap-4 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:border-[#E5B85B]/50 hover:bg-white/10"
+                >
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white">
+                    <Instagram className="h-5 w-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium text-[#F4CC75] uppercase">Instagram</p>
+                    <p className="mt-0.5 text-base font-semibold text-white">
+                      {COMPANY_CONFIG.instagramHandle}
+                    </p>
+                    <p className="text-xs text-white/65">Tap to follow on Instagram</p>
                   </div>
                 </a>
 

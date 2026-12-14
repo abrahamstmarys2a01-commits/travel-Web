@@ -12,7 +12,7 @@ import {
   Save,
   AlertTriangle,
 } from 'lucide-react';
-import AdminShell from '../../../components/admin/AdminShell';
+import AdminShell from '../../../../components/admin/AdminShell';
 
 const STATUS_OPTIONS = ['All', 'New', 'Contacted', 'Quoted', 'Confirmed', 'Closed'];
 const EDITABLE_STATUSES = ['New', 'Contacted', 'Quoted', 'Confirmed', 'Closed'];

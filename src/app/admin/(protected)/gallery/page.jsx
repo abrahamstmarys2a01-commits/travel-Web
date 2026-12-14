@@ -10,7 +10,7 @@ import {
   Trash2,
   UploadCloud,
 } from 'lucide-react';
-import AdminShell from '../../../components/admin/AdminShell';
+import AdminShell from '../../../../components/admin/AdminShell';
 
 const CATEGORIES = [
   'International',

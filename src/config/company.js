@@ -13,17 +13,18 @@ export const COMPANY_CONFIG = {
   phoneHref: 'tel:+919443104545',
   whatsappNumber: '919443104545', // Digits only with country code for https://wa.me/
   whatsappDisplay: '+91 94431 04545 / +91 75984 02424',
-  email: 'sstravels3636@gmail.com',
+  email: 'ssholidays37@gmail.com',
+  instagramHandle: '@SS_HOLIDAYS',
   officeAddress: {
-    line1: 'No. 3, Noor Ali Complex, Madurai Main Rd,',
-    line2: 'Bharathi Nagar, Crawford Colony, Tiruchirappalli - 620012',
-    full: 'No. 3, Noor Ali Complex, Madurai Main Rd, Bharathi Nagar, Crawford Colony, Tiruchirappalli - 620012, Tamil Nadu',
+    line1: '180-A, SaSi Complex, Madurai Main Road,',
+    line2: 'Crawford, Trichy - 12',
+    full: '180-A, SaSi Complex, Madurai Main Road, Crawford, Trichy - 12',
   },
   workingHours: 'Mon – Sat: 9:30 AM – 8:00 PM | Sun: 10:30 AM – 4:00 PM',
   mapEmbedUrl:
-    'https://www.google.com/maps?q=Noor+Ali+Complex,+Madurai+Main+Rd,+Crawford+Colony,+Tiruchirappalli,+620012&output=embed',
+    'https://www.google.com/maps?q=180-A,+SaSi+Complex,+Madurai+Main+Road,+Crawford,+Trichy,+620012&output=embed',
   socialLinks: {
-    instagram: 'https://instagram.com',
+    instagram: 'https://www.instagram.com/SS_HOLIDAYS/',
     facebook: 'https://facebook.com',
     youtube: 'https://youtube.com',
   },

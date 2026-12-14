@@ -13,9 +13,13 @@ export async function middleware(request) {
 
   if (pathname === '/admin/login') {
     if (session) {
-      return NextResponse.redirect(new URL('/admin', request.url));
+      const res = NextResponse.redirect(new URL('/admin', request.url));
+      res.headers.set('Cache-Control', 'no-store');
+      return res;
     }
-    return NextResponse.next();
+    const res = NextResponse.next();
+    res.headers.set('Cache-Control', 'no-store');
+    return res;
   }
 
   if (pathname.startsWith('/api/admin')) {
@@ -27,9 +31,13 @@ export async function middleware(request) {
 
   if (pathname.startsWith('/admin')) {
     if (!session) {
-      return NextResponse.redirect(new URL('/admin/login', request.url));
+      const res = NextResponse.redirect(new URL('/admin/login', request.url));
+      res.headers.set('Cache-Control', 'no-store');
+      return res;
     }
-    return NextResponse.next();
+    const res = NextResponse.next();
+    res.headers.set('Cache-Control', 'no-store');
+    return res;
   }
 
   return NextResponse.next();
