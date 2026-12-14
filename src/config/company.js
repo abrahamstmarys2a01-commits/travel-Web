@@ -14,7 +14,7 @@ export const COMPANY_CONFIG = {
   whatsappNumber: '919443104545', // Digits only with country code for https://wa.me/
   whatsappDisplay: '+91 94431 04545 / +91 75984 02424',
   email: 'ssholidays37@gmail.com',
-  instagramHandle: '@_ss_holidays',
+  instagramHandle: '_ss_holidays',
   officeAddress: {
     line1: '180-A, SaSi Complex, Madurai Main Road,',
     line2: 'Crawford, Trichy - 620012',
