@@ -3,6 +3,8 @@ import { connectDB, isMongoConfigured } from '../../../../lib/mongodb';
 import { Enquiry, ENQUIRY_STATUSES } from '../../../../models/Enquiry';
 import { getAdminSession } from '../../../../lib/auth';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET(request) {
   const session = await getAdminSession();
   if (!session) {

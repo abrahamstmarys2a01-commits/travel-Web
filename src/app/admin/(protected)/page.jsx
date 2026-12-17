@@ -25,8 +25,8 @@ export default function AdminDashboardPage() {
     async function loadDashboard() {
       try {
         const [enqRes, galRes] = await Promise.all([
-          fetch('/api/admin/enquiries'),
-          fetch('/api/admin/gallery'),
+          fetch('/api/admin/enquiries', { credentials: 'include', cache: 'no-store' }),
+          fetch('/api/admin/gallery', { credentials: 'include', cache: 'no-store' }),
         ]);
         const enqData = await enqRes.json();
         const galData = await galRes.json();

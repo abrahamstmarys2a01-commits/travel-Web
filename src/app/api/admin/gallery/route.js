@@ -1,10 +1,17 @@
 import { NextResponse } from 'next/server';
 import { connectDB, isMongoConfigured } from '../../../../lib/mongodb';
-import { isCloudinaryConfigured, uploadImageBuffer } from '../../../../lib/cloudinary';
+import {
+  deleteCloudinaryImage,
+  isCloudinaryConfigured,
+  uploadImageBuffer,
+} from '../../../../lib/cloudinary';
 import { GALLERY_CATEGORIES, GalleryItem } from '../../../../models/GalleryItem';
 import { getAdminSession } from '../../../../lib/auth';
 
+export const dynamic = 'force-dynamic';
+
 const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB
+const IMAGE_EXTENSION_RE = /\.(jpe?g|png|webp|gif|avif)$/i;
 
 export async function GET() {
   const session = await getAdminSession();
@@ -77,7 +84,9 @@ export async function POST(request) {
       return NextResponse.json({ ok: false, error: 'Invalid gallery category.' }, { status: 400 });
     }
 
-    if (!file.type || !file.type.startsWith('image/')) {
+    const hasImageMime = Boolean(file.type && file.type.startsWith('image/'));
+    const hasImageExt = Boolean(file.name && IMAGE_EXTENSION_RE.test(file.name));
+    if (!hasImageMime && !hasImageExt) {
       return NextResponse.json(
         { ok: false, error: 'Only image files (JPG, PNG, WebP) are supported.' },
         { status: 400 }
@@ -100,25 +109,30 @@ export async function POST(request) {
         ? uploaded.height > uploaded.width
         : portraitInput === 'true';
 
-    await connectDB();
-    const created = await GalleryItem.create({
-      title,
-      location,
-      category,
-      imageUrl: uploaded.secureUrl,
-      publicId: uploaded.publicId,
-      portrait: isPortrait,
-      isPublished: true,
-    });
+    try {
+      await connectDB();
+      const created = await GalleryItem.create({
+        title,
+        location,
+        category,
+        imageUrl: uploaded.secureUrl,
+        publicId: uploaded.publicId,
+        portrait: isPortrait,
+        isPublished: true,
+      });
 
-    const plain = created.toObject();
-    return NextResponse.json(
-      {
-        ok: true,
-        item: { ...plain, _id: plain._id.toString() },
-      },
-      { status: 201 }
-    );
+      const plain = created.toObject();
+      return NextResponse.json(
+        {
+          ok: true,
+          item: { ...plain, _id: plain._id.toString() },
+        },
+        { status: 201 }
+      );
+    } catch (dbErr) {
+      await deleteCloudinaryImage(uploaded.publicId).catch(() => {});
+      throw dbErr;
+    }
   } catch (err) {
     return NextResponse.json(
       { ok: false, error: err?.message || 'Image upload failed.' },

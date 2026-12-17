@@ -13,7 +13,7 @@ export async function POST(request) {
     const travellers = String(body.travellers || 'Not specified').trim();
     const travelDate = String(body.travelDate || 'Flexible').trim();
     const budget = String(body.budget || 'Flexible').trim();
-    const requirements = String(body.requirements || 'None').trim();
+    const requirements = String(body.requirements || '').trim();
 
     if (fullName.length < 2) {
       return NextResponse.json(
@@ -65,7 +65,7 @@ export async function POST(request) {
       `*Number of Travellers:* ${travellers}`,
       `*Preferred Travel Date:* ${travelDate}`,
       `*Expected Budget:* ${budget}`,
-      `*Additional Requirements:* ${requirements}`,
+      `*Additional Requirements:* ${requirements || 'None'}`,
       `----------------------------------`,
       `Sent from ${COMPANY_CONFIG.fullName} Website`,
     ];

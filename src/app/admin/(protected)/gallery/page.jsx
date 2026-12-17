@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -27,6 +27,7 @@ export default function AdminGalleryPage() {
   const [error, setError] = useState('');
 
   // Upload state
+  const fileInputRef = useRef(null);
   const [file, setFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState('');
   const [title, setTitle] = useState('');
@@ -40,7 +41,10 @@ export default function AdminGalleryPage() {
     setLoading(true);
     setError('');
     try {
-      const res = await fetch('/api/admin/gallery');
+      const res = await fetch('/api/admin/gallery', {
+        credentials: 'include',
+        cache: 'no-store',
+      });
       const data = await res.json();
       if (!res.ok || !data.ok) {
         setError(data.error || 'Failed to load gallery items.');
@@ -58,8 +62,15 @@ export default function AdminGalleryPage() {
     loadGallery();
   }, [loadGallery]);
 
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
   const handleFileChange = (e) => {
     const selected = e.target.files?.[0];
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
     if (!selected) {
       setFile(null);
       setPreviewUrl('');
@@ -90,6 +101,7 @@ export default function AdminGalleryPage() {
 
       const res = await fetch('/api/admin/gallery', {
         method: 'POST',
+        credentials: 'include',
         body: fd,
       });
       const data = await res.json();
@@ -105,6 +117,7 @@ export default function AdminGalleryPage() {
         setPreviewUrl('');
         setTitle('');
         setLocation('');
+        if (fileInputRef.current) fileInputRef.current.value = '';
       }
     } catch {
       setUploadFeedback({ type: 'error', text: 'Network error during upload.' });
@@ -114,22 +127,33 @@ export default function AdminGalleryPage() {
   };
 
   const handleTogglePublish = async (item) => {
+    setError('');
     const res = await fetch(`/api/admin/gallery/${item._id}`, {
       method: 'PATCH',
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ isPublished: !item.isPublished }),
     });
     const data = await res.json();
     if (res.ok && data.ok) {
       setItems((prev) => prev.map((it) => (it._id === item._id ? data.item : it)));
+    } else {
+      setError(data.error || 'Failed to update photo visibility.');
     }
   };
 
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this photo from Gallery and Cloudinary?')) return;
-    const res = await fetch(`/api/admin/gallery/${id}`, { method: 'DELETE' });
+    setError('');
+    const res = await fetch(`/api/admin/gallery/${id}`, {
+      method: 'DELETE',
+      credentials: 'include',
+    });
+    const data = await res.json().catch(() => ({}));
     if (res.ok) {
       setItems((prev) => prev.filter((it) => it._id !== id));
+    } else {
+      setError(data.error || 'Failed to delete gallery photo.');
     }
   };
 
@@ -190,6 +214,7 @@ export default function AdminGalleryPage() {
                     </>
                   )}
                   <input
+                    ref={fileInputRef}
                     type="file"
                     accept="image/*"
                     onChange={handleFileChange}

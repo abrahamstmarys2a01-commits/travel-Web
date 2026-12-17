@@ -143,11 +143,14 @@ export default function ContactView() {
     setSubmitting(true);
     let whatsappUrl = '';
     let message = '';
+    let enquiryId = '';
+    let savedToDb = false;
 
     try {
       const response = await fetch('/api/enquiries', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
         body: JSON.stringify(formData),
       });
       const result = await response.json();
@@ -161,6 +164,8 @@ export default function ContactView() {
       }
       whatsappUrl = result.whatsappUrl;
       message = result.message;
+      enquiryId = result.enquiryId || '';
+      savedToDb = Boolean(result.savedToDb);
     } catch {
       message = formatClientFallbackMessage();
       whatsappUrl = buildWhatsAppUrl(message);
@@ -170,7 +175,9 @@ export default function ContactView() {
 
     setSubmissionState({
       type: 'success',
-      text: 'Your tour enquiry has been formatted! WhatsApp is opening with your details—please review and tap Send in WhatsApp.',
+      text: savedToDb
+        ? `Your tour enquiry (${enquiryId}) has been saved! WhatsApp is opening with your details—please review and tap Send in WhatsApp.`
+        : 'Your tour enquiry has been formatted! WhatsApp is opening with your details—please review and tap Send in WhatsApp.',
       whatsappUrl,
       message,
     });

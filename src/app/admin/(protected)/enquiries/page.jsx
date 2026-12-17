@@ -49,7 +49,10 @@ export default function AdminEnquiriesPage() {
       if (statusFilter !== 'All') params.set('status', statusFilter);
       if (search.trim()) params.set('search', search.trim());
 
-      const res = await fetch(`/api/admin/enquiries?${params.toString()}`);
+      const res = await fetch(`/api/admin/enquiries?${params.toString()}`, {
+        credentials: 'include',
+        cache: 'no-store',
+      });
       const data = await res.json();
       if (!res.ok || !data.ok) {
         setError(data.error || 'Failed to load enquiries.');
@@ -79,6 +82,7 @@ export default function AdminEnquiriesPage() {
     try {
       const res = await fetch(`/api/admin/enquiries/${id}`, {
         method: 'PATCH',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: nextStatus }),
       });
@@ -96,6 +100,7 @@ export default function AdminEnquiriesPage() {
     try {
       const res = await fetch(`/api/admin/enquiries/${id}`, {
         method: 'PATCH',
+        credentials: 'include',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ adminNotes: notesDraft[id] || '' }),
       });
@@ -110,7 +115,10 @@ export default function AdminEnquiriesPage() {
 
   const handleDelete = async (id) => {
     if (!window.confirm('Delete this enquiry permanently?')) return;
-    const res = await fetch(`/api/admin/enquiries/${id}`, { method: 'DELETE' });
+    const res = await fetch(`/api/admin/enquiries/${id}`, {
+      method: 'DELETE',
+      credentials: 'include',
+    });
     if (res.ok) {
       setEnquiries((prev) => prev.filter((e) => e._id !== id));
     }
