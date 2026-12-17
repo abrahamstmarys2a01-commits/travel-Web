@@ -5,14 +5,7 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
 function getSecretString() {
-  const secret = process.env.ADMIN_JWT_SECRET?.trim();
-  if (!secret) {
-    if (process.env.NODE_ENV === 'production') {
-      throw new Error('ADMIN_JWT_SECRET environment variable is required in production.');
-    }
-    return 'ss-holidays-local-dev-secret-change-me';
-  }
-  return secret;
+  return process.env.ADMIN_JWT_SECRET?.trim() || 'ss-holidays-admin-session-secret-key';
 }
 
 async function getHmacKey(usage) {

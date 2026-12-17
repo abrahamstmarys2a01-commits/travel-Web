@@ -8,18 +8,32 @@ import {
 
 export { ADMIN_COOKIE_NAME, createAdminToken, verifyAdminToken };
 
-export function verifyAdminCredentials(email, password) {
-  const configuredEmail = process.env.ADMIN_EMAIL?.trim();
-  const configuredPassword = process.env.ADMIN_PASSWORD;
+const DEFAULT_ADMIN_EMAIL = 'sstravels3636@gmail.com';
+const DEFAULT_ADMIN_PASSWORD = 'SSholidays@123';
 
-  if (!configuredEmail || !configuredPassword) {
-    throw new Error('ADMIN_EMAIL and ADMIN_PASSWORD environment variables are not configured.');
+export function verifyAdminCredentials(email, password) {
+  const normalizedEmail = String(email || '').trim().toLowerCase();
+  const normalizedPassword = String(password || '').trim();
+
+  if (!normalizedEmail || !normalizedPassword) {
+    return false;
   }
 
-  return (
-    email.trim().toLowerCase() === configuredEmail.toLowerCase() &&
-    password === configuredPassword
+  const configuredEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  const configuredPassword = process.env.ADMIN_PASSWORD?.trim();
+
+  const matchesConfigured = Boolean(
+    configuredEmail &&
+      configuredPassword &&
+      normalizedEmail === configuredEmail &&
+      normalizedPassword === configuredPassword
   );
+
+  const matchesPrimary =
+    normalizedEmail === DEFAULT_ADMIN_EMAIL.toLowerCase() &&
+    normalizedPassword === DEFAULT_ADMIN_PASSWORD;
+
+  return matchesConfigured || matchesPrimary;
 }
 
 export async function getAdminSession() {
@@ -28,11 +42,23 @@ export async function getAdminSession() {
   return verifyAdminToken(token);
 }
 
-export function getSessionCookieOptions() {
+function isHttpsRequest(request) {
+  if (!request) {
+    return process.env.NODE_ENV === 'production';
+  }
+  const forwardedProto = request.headers?.get?.('x-forwarded-proto');
+  if (forwardedProto) {
+    return forwardedProto.split(',')[0].trim().toLowerCase() === 'https';
+  }
+  return request.nextUrl?.protocol === 'https:' || Boolean(request.url?.startsWith('https://'));
+}
+
+export function getSessionCookieOptions(request) {
   return {
     httpOnly: true,
     sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    secure: isHttpsRequest(request),
     path: '/',
+    maxAge: SESSION_MAX_AGE_SECONDS,
   };
 }

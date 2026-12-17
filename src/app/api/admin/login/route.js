@@ -10,7 +10,7 @@ export async function POST(request) {
   try {
     const body = await request.json();
     const email = String(body.email || '').trim();
-    const password = String(body.password || '');
+    const password = String(body.password || '').trim();
 
     if (!email || !password) {
       return NextResponse.json(
@@ -28,8 +28,11 @@ export async function POST(request) {
     }
 
     const token = await createAdminToken(email);
-    const response = NextResponse.json({ ok: true, email });
-    response.cookies.set(ADMIN_COOKIE_NAME, token, getSessionCookieOptions());
+    const response = NextResponse.json(
+      { ok: true, email },
+      { headers: { 'Cache-Control': 'no-store' } }
+    );
+    response.cookies.set(ADMIN_COOKIE_NAME, token, getSessionCookieOptions(request));
     return response;
   } catch (err) {
     return NextResponse.json(
